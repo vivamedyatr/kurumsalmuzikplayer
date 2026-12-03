@@ -254,6 +254,16 @@ düzeltilir. ~~Gerçek bir mağazada bir hafta~~; indirme adresinin 1.0'a çevri
 - **Programdan "Sertifikayı indir" (Onur, 27 Kas 2026).** Web tarafı hazır: hesap evrakları R2 `evraklar/<hesap>/sertifika.pdf`,
   web şubesi `/yayin/sertifika` ile indiriyor (web BRIEF başı, "Hesap evrakları"). Programa düğme + cihaz kimliğiyle yetki
   denetimli bir offline indirme yolu (`/api/offline/...`) gerekir; şube yalnızca sertifikayı alır, sözleşme yok.
+- **Anons şarkı bitiminde (Onur, 3 Ara 2026; yalnızca öneri, sonraki sürümde değerlendirilecek).** Bir müşteri anonsun
+  şarkının ortasında girmesinden şikâyet etti (sıklıktan değil). Bugün: dakika tetiğinde müzik duraklatılır, kuşak çalar,
+  şarkı kaldığı saniyeden sürer (`FlowPlayer.PlayBreak`). Öneri: tetik gelince kuşak **bekler**, sıradaki şarkı başlarken
+  (`OnTrack`) müzik duraklatılır, kuşak çalar, şarkı 0. saniyeden başlar. Yapılırken karar verilecekler: en uzun bekleme
+  (örn. 5 dk; aşılırsa bugünkü gibi hemen girer, anons kaybolmaz), saatli X/Y bekler mi, beklerken gelen tetikler bekleyen
+  kuşağa eklenir (bugün kuşak sırasında gelen tetik atlanıyor; `Announcer.Tick` `InBreak`), beklerken duraklatma.
+  Tahmin: programda 60–100 satır + testler, Onur'un bilgisayarında 1–2 gün saha denemesi. **Web değişmez (Onur):** web'de şarkı
+  sınırı ayrı listeden hesaplandığı ve albüm akışı saate bağlı olduğu için daha riskli; web ve offline bu konuda farklı
+  davranır. Daha küçük alternatifler: anons MP3'lerine geçiş efekti (kodsuz, Viva Medya hazırlar), müziğin 1–2 sn kısılıp
+  açılması (fade; web ve offline küçük kod). Sıralı plan "hepsi sırayla" adayıyla aynı sürümde ele alınabilir.
 
 - *Web kod denetiminden (27 Kas 2026, web `docs/SISTEM-SAGLIGI.md` Madde 8; **yalnızca öneri, müdahale edilmez — Onur**):*
   D2 saat geri alınınca süre sınırını koruma (görülen en ileri saat saklanır), D3 bozuk parçayı yeniden indirme (bugünkü karar:
